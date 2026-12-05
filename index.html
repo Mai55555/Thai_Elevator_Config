@@ -22,7 +22,6 @@
     <section aria-label="USB devices">
         <h2>USB devices</h2>
         <button id="btnCheckUsb" type="button">Check USB devices</button>
-        <button id="btnRequestUsb" type="button">Select USB device</button>
         <pre id="usbDeviceStatus" role="status" aria-live="polite"></pre>
     </section>
 
@@ -40,9 +39,8 @@
         </select>
         <button id="btnConnect" type="button">Connect Serial</button>
         <button id="btnDisconnect" type="button" disabled>Disconnect</button>
+        <p id="serialStatus" role="status" aria-live="polite">Serial: Disconnected</p>
     </section>
-
-    <p id="serialStatus" role="status" aria-live="polite">Serial: Disconnected</p>
 
     <section aria-label="Browser information">
         <button id="btnChromeVersion" type="button">View Chrome version</button>

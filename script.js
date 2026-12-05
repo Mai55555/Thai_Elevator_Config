@@ -47,7 +47,6 @@ const serialApiStatus = document.getElementById('serialApiStatus');
 const usbApiStatus = document.getElementById('usbApiStatus');
 const userAgentStatus = document.getElementById('userAgentStatus');
 const usbCheckButton = document.getElementById('btnCheckUsb');
-const usbRequestButton = document.getElementById('btnRequestUsb');
 const usbDeviceStatus = document.getElementById('usbDeviceStatus');
 let serialPort = null;
 
@@ -59,7 +58,6 @@ serialApiStatus.textContent = serialSupported ? 'Available' : 'Not supported';
 usbApiStatus.textContent = usbSupported ? 'Available' : 'Not supported';
 userAgentStatus.textContent = navigator.userAgent;
 usbCheckButton.disabled = !usbSupported;
-usbRequestButton.disabled = !usbSupported;
 usbDeviceStatus.textContent = usbSupported
     ? 'Click "Check USB devices" to list previously authorized devices.'
     : 'WebUSB is not supported in this browser.';
@@ -86,25 +84,6 @@ async function checkUSB() {
 
 usbCheckButton.addEventListener('click', checkUSB);
 
-async function requestUSB() {
-    usbDeviceStatus.textContent = 'Waiting for USB device selection...';
-
-    try {
-        const device = await navigator.usb.requestDevice({
-            filters: [{}]
-        });
-
-        usbDeviceStatus.textContent =
-            `Selected USB device: VID=${device.vendorId} PID=${device.productId}`;
-    } catch (error) {
-        usbDeviceStatus.textContent = error.name === 'NotFoundError'
-            ? 'USB device selection canceled.'
-            : `Could not select USB device (${error.message})`;
-    }
-}
-
-usbRequestButton.addEventListener('click', requestUSB);
-
 function setSerialConnected(connected) {
     connectButton.disabled = connected;
     disconnectButton.disabled = !connected;
@@ -117,7 +96,7 @@ if (!serialSupported) {
 } else {
     connectButton.addEventListener('click', async function () {
         try {
-            serialPort = await navigator.usb.requestPort();
+            serialPort = await navigator.serial.requestPort();
             await serialPort.open({ baudRate: Number(baudRateSelect.value) });
             setSerialConnected(true);
             serialStatus.textContent = `Serial: Connected at ${baudRateSelect.value} baud`;
@@ -140,7 +119,7 @@ if (!serialSupported) {
         }
     });
 
-    navigator.usb.addEventListener('disconnect', function (event) {
+    navigator.serial.addEventListener('disconnect', function (event) {
         if (event.target === serialPort) {
             serialPort = null;
             setSerialConnected(false);
