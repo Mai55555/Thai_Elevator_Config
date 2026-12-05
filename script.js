@@ -6,6 +6,37 @@ document.getElementById('btnOff').onclick = function () {
     document.getElementById('status').innerText = 'LED OFF';
 };
 
+const chromeVersionButton = document.getElementById('btnChromeVersion');
+const chromeVersionStatus = document.getElementById('chromeVersionStatus');
+
+chromeVersionButton.addEventListener('click', async function () {
+    chromeVersionStatus.textContent = 'Checking Chrome version...';
+
+    try {
+        let version = null;
+        const userAgentData = navigator.userAgentData;
+
+        if (userAgentData && typeof userAgentData.getHighEntropyValues === 'function') {
+            const details = await userAgentData.getHighEntropyValues(['fullVersionList']);
+            const chromeBrand = details.fullVersionList.find(function (brand) {
+                return brand.brand === 'Google Chrome';
+            });
+            version = chromeBrand ? chromeBrand.version : null;
+        }
+
+        if (!version && !/\b(?:Edg|OPR)\//.test(navigator.userAgent)) {
+            const match = navigator.userAgent.match(/\bChrome\/([\d.]+)/);
+            version = match ? match[1] : null;
+        }
+
+        chromeVersionStatus.textContent = version
+            ? `Chrome version: ${version}`
+            : 'Chrome version is not available in this browser.';
+    } catch (error) {
+        chromeVersionStatus.textContent = `Could not read Chrome version (${error.message})`;
+    }
+});
+
 const baudRateSelect = document.getElementById('baudRate');
 const connectButton = document.getElementById('btnConnect');
 const disconnectButton = document.getElementById('btnDisconnect');
