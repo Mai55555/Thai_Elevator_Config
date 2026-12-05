@@ -117,7 +117,7 @@ if (!serialSupported) {
 } else {
     connectButton.addEventListener('click', async function () {
         try {
-            serialPort = await navigator.serial.requestPort();
+            serialPort = await navigator.usb.requestPort();
             await serialPort.open({ baudRate: Number(baudRateSelect.value) });
             setSerialConnected(true);
             serialStatus.textContent = `Serial: Connected at ${baudRateSelect.value} baud`;
@@ -140,7 +140,7 @@ if (!serialSupported) {
         }
     });
 
-    navigator.serial.addEventListener('disconnect', function (event) {
+    navigator.usb.addEventListener('disconnect', function (event) {
         if (event.target === serialPort) {
             serialPort = null;
             setSerialConnected(false);
