@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ESP32 Control</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>ESP32 Control</h1>
+
+    <section aria-label="Serial connection">
+        <label for="baudRate">Baud rate</label>
+        <select id="baudRate">
+            <option value="9600">9600</option>
+            <option value="19200">19200</option>
+            <option value="38400">38400</option>
+            <option value="57600">57600</option>
+            <option value="115200" selected>115200</option>
+            <option value="230400">230400</option>
+            <option value="460800">460800</option>
+            <option value="921600">921600</option>
+        </select>
+        <button id="btnConnect" type="button">Connect Serial</button>
+        <button id="btnDisconnect" type="button" disabled>Disconnect</button>
+    </section>
+
+    <p id="serialStatus" role="status" aria-live="polite">Serial: Disconnected</p>
+
+    <button id="btnOn">ON</button>
+    <button id="btnOff">OFF</button>
+
+    <p id="status">Ready</p>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
