@@ -41,7 +41,17 @@ const baudRateSelect = document.getElementById('baudRate');
 const connectButton = document.getElementById('btnConnect');
 const disconnectButton = document.getElementById('btnDisconnect');
 const serialStatus = document.getElementById('serialStatus');
+const protocolStatus = document.getElementById('protocolStatus');
+const secureContextStatus = document.getElementById('secureContextStatus');
+const serialApiStatus = document.getElementById('serialApiStatus');
+const userAgentStatus = document.getElementById('userAgentStatus');
 let serialPort = null;
+
+const serialSupported = 'serial' in navigator;
+protocolStatus.textContent = location.protocol;
+secureContextStatus.textContent = window.isSecureContext ? 'Yes' : 'No';
+serialApiStatus.textContent = serialSupported ? 'Available' : 'Not supported';
+userAgentStatus.textContent = navigator.userAgent;
 
 function setSerialConnected(connected) {
     connectButton.disabled = connected;
@@ -49,7 +59,7 @@ function setSerialConnected(connected) {
     baudRateSelect.disabled = connected;
 }
 
-if (!('serial' in navigator)) {
+if (!serialSupported) {
     connectButton.disabled = true;
     serialStatus.textContent = 'Serial: Web Serial is not supported in this browser.';
 } else {
