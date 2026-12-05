@@ -44,14 +44,45 @@ const serialStatus = document.getElementById('serialStatus');
 const protocolStatus = document.getElementById('protocolStatus');
 const secureContextStatus = document.getElementById('secureContextStatus');
 const serialApiStatus = document.getElementById('serialApiStatus');
+const usbApiStatus = document.getElementById('usbApiStatus');
 const userAgentStatus = document.getElementById('userAgentStatus');
+const usbCheckButton = document.getElementById('btnCheckUsb');
+const usbDeviceStatus = document.getElementById('usbDeviceStatus');
 let serialPort = null;
 
 const serialSupported = 'serial' in navigator;
+const usbSupported = 'usb' in navigator;
 protocolStatus.textContent = location.protocol;
 secureContextStatus.textContent = window.isSecureContext ? 'Yes' : 'No';
 serialApiStatus.textContent = serialSupported ? 'Available' : 'Not supported';
+usbApiStatus.textContent = usbSupported ? 'Available' : 'Not supported';
 userAgentStatus.textContent = navigator.userAgent;
+usbCheckButton.disabled = !usbSupported;
+usbDeviceStatus.textContent = usbSupported
+    ? 'Click "Check USB devices" to list previously authorized devices.'
+    : 'WebUSB is not supported in this browser.';
+
+async function checkUSB() {
+    usbDeviceStatus.textContent = 'Checking USB devices...';
+
+    try {
+        const devices = await navigator.usb.getDevices();
+        const deviceDetails = devices.map(function (device) {
+            return {
+                vendorId: device.vendorId,
+                productId: device.productId
+            };
+        });
+
+        usbDeviceStatus.textContent = `USB devices: ${devices.length}\n${
+            JSON.stringify(deviceDetails, null, 2)
+        }`;
+    } catch (error) {
+        usbDeviceStatus.textContent = `Could not check USB devices (${error.message})`;
+    }
+}
+
+usbCheckButton.addEventListener('click', checkUSB);
 
 function setSerialConnected(connected) {
     connectButton.disabled = connected;

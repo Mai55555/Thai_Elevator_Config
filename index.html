@@ -15,7 +15,14 @@
         <p>HTTPS: <span id="protocolStatus"></span></p>
         <p>Secure context: <span id="secureContextStatus"></span></p>
         <p>Serial API: <span id="serialApiStatus"></span></p>
+        <p>USB API: <span id="usbApiStatus"></span></p>
         <p>User agent: <span id="userAgentStatus"></span></p>
+    </section>
+
+    <section aria-label="USB devices">
+        <h2>USB devices</h2>
+        <button id="btnCheckUsb" type="button">Check USB devices</button>
+        <pre id="usbDeviceStatus" role="status" aria-live="polite"></pre>
     </section>
 
     <section aria-label="Serial connection">
